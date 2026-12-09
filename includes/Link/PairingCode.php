@@ -77,8 +77,11 @@ final class PairingCode {
 	public static function isAddress( string $address ): bool {
 		$label = '[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?';
 		$re    = '#^https?://(?<host>' . $label . '(?:\.' . $label . ')*|\[[0-9A-Fa-f:.]{2,45}\])(?::(?<port>[0-9]{1,5}))?(?<path>/(?:[A-Za-z0-9._~!$&\'()*+,;=:/-]|%[0-9A-Fa-f]{2})*)?\z#';
-		$ok    = strlen( $address ) <= self::MAX_ADDRESS && 1 === preg_match( $re, $address, $m );
-		if ( $ok && '[' === $m['host'][0] ) {
+		if ( strlen( $address ) > self::MAX_ADDRESS || 1 !== preg_match( $re, $address, $m ) ) {
+			return false;
+		}
+		$ok = true;
+		if ( '[' === $m['host'][0] ) {
 			$ok = false !== filter_var( substr( $m['host'], 1, -1 ), FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 );
 		}
 		if ( $ok && '' !== ( $m['port'] ?? '' ) ) {
