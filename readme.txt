@@ -2,9 +2,9 @@
 Contributors: lwplugins
 Tags: backup, migration, restore, clone, wpress
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,10 @@ Scaleway Object Storage (Scaleway SAS):
 * Privacy policy: https://www.scaleway.com/en/privacy-policy/
 
 == Changelog ==
+
+= 1.0.3 =
+* Update: Tested up to WordPress 7.2.
+* Update: Development dependencies updated for open security advisories (build tooling only; the plugin code is unchanged).
 
 = 1.0.2 =
 * Fix: Uploading a backup for restore no longer stops with error 406 on hosts whose firewall refuses raw binary uploads.

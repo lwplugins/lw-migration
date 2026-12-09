@@ -8,6 +8,10 @@ updates:
     labels:
       - "dependencies"
       - "composer"
+    # PHPUnit 12+ needs PHP 8.3+, but the plugin supports and tests older PHP.
+    ignore:
+      - dependency-name: "phpunit/phpunit"
+        update-types: ["version-update:semver-major"]
 
   # npm: security updates only. Version bumps of the build tooling
   # (@wordpress/scripts) would change the committed build/ and fail the
