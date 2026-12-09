@@ -346,7 +346,7 @@ final class Routes {
 	 */
 	public static function json( \WP_REST_Request $request ): array {
 		$data = $request->get_json_params();
-		// @phpstan-ignore function.alreadyNarrowedType (the stub says array; core returns null without a JSON body and a decoded scalar as it is)
+		// Core returns null without a JSON body and a decoded scalar as it is.
 		$object = is_array( $data ) && ( [] === $data || array_keys( $data ) !== range( 0, count( $data ) - 1 ) ); // Not a list (PHP 8.0: no array_is_list).
 		if ( '' !== trim( (string) $request->get_body() ) && ! $object ) {
 			throw RestException::invalid( __( 'The request body must be a JSON object.', 'lw-migration' ) );
